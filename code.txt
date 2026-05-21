@@ -1,0 +1,19 @@
+// Создаём структуру с такой же компоновкой, но открытыми полями
+struct ClsOpen {
+    char c;
+    double d;
+    int i;
+};
+
+char &get_c(Cls &cls) {
+    // Интерпретируем cls как ClsOpen
+    return reinterpret_cast<ClsOpen*>(&cls)->c;
+}
+
+double &get_d(Cls &cls) {
+    return reinterpret_cast<ClsOpen*>(&cls)->d;
+}
+
+int &get_i(Cls &cls) {
+    return reinterpret_cast<ClsOpen*>(&cls)->i;
+}
